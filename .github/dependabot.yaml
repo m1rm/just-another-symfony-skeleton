@@ -30,6 +30,13 @@ updates:
     commit-message:
       prefix: "[dependabot] php"
 
+  - package-ecosystem: "docker-compose"
+    directory: "/docker"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "[dependabot] docker-compose"
+
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
