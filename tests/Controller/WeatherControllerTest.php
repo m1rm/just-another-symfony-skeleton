@@ -26,10 +26,10 @@ class WeatherControllerTest extends WebTestCase
     public function testWeatherErrorIsLogged(): void
     {
         $client = static::createClient();
-        $weatherServiceMock = $this->createMock(WeatherService::class);
-        $weatherServiceMock->method('getWeather')->willThrowException(new TransportException('test exception'));
+        $weatherServiceStub = $this->createStub(WeatherService::class);
+        $weatherServiceStub->method('getWeather')->willThrowException(new TransportException('test exception'));
 
-        $client->getContainer()->set(WeatherService::class, $weatherServiceMock);
+        $client->getContainer()->set(WeatherService::class, $weatherServiceStub);
 
         $client->request('GET', '/weather');
 
