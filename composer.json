@@ -1,4 +1,6 @@
 {
+    "name": "m1rm/just-another-symfony-skeleton",
+    "description": "Symfony skeleton project for Symfony training",
     "type": "project",
     "license": "proprietary",
     "minimum-stability": "stable",

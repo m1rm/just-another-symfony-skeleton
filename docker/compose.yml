@@ -1,7 +1,7 @@
 services:
 
   db:
-    image: mariadb:11.7.2
+    image: mariadb:12.3.4
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 10s
@@ -12,7 +12,7 @@ services:
       MARIADB_ROOT_PASSWORD: "ChangeMe"
       MARIADB_DATABASE: "testdb"
       MARIADB_USER: "testuser"
-      MARIADB_PASSSWORD: "ChangeMe"
+      MARIADB_PASSWORD: "ChangeMe"
     ports:
       - "3306:3306"
 
