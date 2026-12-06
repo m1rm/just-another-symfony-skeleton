@@ -13,14 +13,21 @@ My skeleton project I use for Symfony training
 2. Run `just start` to start the local dev server
 3. visit localhost:8080 to check that Symfony is running
 
+<!-- example:start -->
 # Local Sites
 - /hello/{name} -> a basic SF Controller showing "Hello <name>"
 - /weather -> view of some weather forecast data from Open-Meteo.
 This feature is utilized to showcase a basic flow of querying an external
 API and processing the response
 
+# Removing the examples
+Run `just remove-examples` to delete the example code (hello and weather pages,
+the `app:showcase-output` command and their tests) and start from a clean project.
+
+<!-- example:end -->
 # Features
 - Symfony maker bundle for faster development
+<!-- example:start -->
 - Showcases of tests
 - Showcase of external API usage utilizing [Open-Meteo's](https://open-meteo.com/) forecast api (v1)
 
@@ -28,3 +35,4 @@ API and processing the response
 - unhappy-path tests for existing code
 - Symfony UX & Chart.js to display the weather chart data
 - useful doctrine entity, migration, fixture & test
+<!-- example:end -->

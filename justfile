@@ -35,6 +35,17 @@ clean:
 	{{COMPOSE}} rm -vsf
 	git clean -fdqx -e .idea
 
+# remove the example code (hello, weather, showcase command) to start a fresh project
+[confirm("This deletes the example code (hello, weather, app:showcase-output) and their tests. Continue?")]
+remove-examples:
+	rm -rf src/Command src/Dto src/Service tests/Command tests/Controller templates/hello templates/weather config/packages/test
+	rm -f src/Controller/HelloController.php src/Controller/WeatherController.php
+	touch src/Controller/.gitkeep
+	# drop everything between example:start/example:end markers; sed runs in the container to avoid GNU/BSD sed differences
+	{{PHP-RUN}} sed -i '/example:start/,/example:end/d' config/packages/monolog.yaml templates/base.html.twig README.md
+	{{PHP-RUN}} bin/console cache:clear
+	@echo "Examples removed. Review the changes with: git status"
+
 # cleanup and rebuild containers including dependency installation and db reset
 rebuild: clean
 	{{COMPOSE}} build --pull
