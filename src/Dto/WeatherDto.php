@@ -2,8 +2,6 @@
 
 namespace App\Dto;
 
-use http\Exception\UnexpectedValueException;
-
 class WeatherDto
 {
     public float $latitude;

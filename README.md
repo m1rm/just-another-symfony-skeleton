@@ -13,6 +13,11 @@ My skeleton project I use for Symfony training
 2. Run `just start` to start the local dev server
 3. visit localhost:8080 to check that Symfony is running
 
+# Notes
+- **Xdebug is a pre-release:** the PHP 8.6 image installs Xdebug `3.6.0alpha1`, built from
+  the GitHub tag, because no stable Xdebug release supports PHP 8.6 yet (3.5.x stops at 8.5).
+  Once Xdebug 3.6 is released as stable, switch `docker/php/Dockerfile` back to `xdebug-stable`.
+
 <!-- example:start -->
 # Local Sites
 - /hello/{name} -> a basic SF Controller showing "Hello <name>"
