@@ -34,6 +34,13 @@ updates:
     directory: "/docker"
     schedule:
       interval: "monthly"
+    ignore:
+      # stay on the current MariaDB LTS line; only patch releases are proposed.
+      # Moving to the next LTS is a deliberate manual bump.
+      - dependency-name: "mariadb"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
     commit-message:
       prefix: "[dependabot] docker-compose"
 
